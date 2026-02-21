@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+db.sqlite3
+node_modules/
+frontend/dist/
+backend/staticfiles/assets/
+backend/staticfiles/index.html
+*.log
+logs/
+.venv/
+.env

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.jarvis.text-wall</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/jarvis/Projects/jarvis-central/.venv/bin/gunicorn</string>
+        <string>textwall.wsgi:application</string>
+        <string>--bind</string>
+        <string>0.0.0.0:8000</string>
+        <string>--workers</string>
+        <string>2</string>
+        <string>--access-logfile</string>
+        <string>/Users/jarvis/Projects/text-wall/logs/access.log</string>
+        <string>--error-logfile</string>
+        <string>/Users/jarvis/Projects/text-wall/logs/error.log</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/jarvis/Projects/text-wall/backend</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>DJANGO_DEBUG</key>
+        <string>false</string>
+        <key>DJANGO_SECRET_KEY</key>
+        <string>text-wall-prod-change-this-to-a-real-secret-key</string>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>/Users/jarvis/Projects/text-wall/logs/stdout.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/Users/jarvis/Projects/text-wall/logs/stderr.log</string>
+</dict>
+</plist>
